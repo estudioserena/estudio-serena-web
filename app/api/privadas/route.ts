@@ -29,7 +29,11 @@ export async function POST(req: NextRequest) {
   const disco = corto(body.disco, 160);
   const notas = corto(body.notas, 500);
 
-  if (!slotPorRef(ref)) return NextResponse.json({ error: "La fecha elegida no existe." }, { status: 400 });
+  const slot = slotPorRef(ref);
+  if (!slot) return NextResponse.json({ error: "La fecha elegida no existe." }, { status: 400 });
+  if (Date.now() >= new Date(slot.inicio).getTime()) {
+    return NextResponse.json({ error: "Esta fecha ya no está disponible. Elige otra." }, { status: 409 });
+  }
   if (!nombre || !EMAIL.test(email) || telefono.length < 8 || !disco) {
     return NextResponse.json({ error: "Revisa los datos del formulario." }, { status: 400 });
   }

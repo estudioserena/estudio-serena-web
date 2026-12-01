@@ -10,7 +10,6 @@ export interface Slot {
 }
 
 export const PRECIO_PRIVADA = 78000;
-export const DIAS_LIMITE = 8; // interno: sin reserva 8 días antes, la función se libera como pública
 
 const MESES = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"];
 const MESES_LARGO = [
@@ -84,8 +83,8 @@ export async function slotsConEstado(ahora = new Date()): Promise<SlotConEstado[
       : crudo === "espera_pago" ? "espera_pago"
       : crudo === "solicitada" || crudo === "otro_disco" ? "solicitada"
       : "libre";
-    const limite = new Date(s.inicio).getTime() - DIAS_LIMITE * 24 * 3600 * 1000;
-    if (estado === "libre" && ahora.getTime() > limite) estado = "cerrada";
+    // Se puede reservar hasta última hora: solo se cierra cuando llega la fecha.
+    if (estado === "libre" && ahora.getTime() >= new Date(s.inicio).getTime()) estado = "cerrada";
     return { ...s, estado };
   });
 }
