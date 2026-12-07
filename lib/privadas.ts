@@ -4,7 +4,7 @@
 export type SlotEstado = "libre" | "solicitada" | "espera_pago" | "reservada" | "cerrada";
 
 export interface Slot {
-  ref: string; // p. ej. PRIV-18DIC-1900, también es la referencia de pago
+  ref: string; // p. ej. PRIV-20DIC-1800, también es la referencia de pago
   inicio: string; // ISO con zona horaria de Chile (UTC-3 en verano)
   etiqueta: string; // texto para mostrar
 }
@@ -30,10 +30,8 @@ function slot(y: number, m: number, d: number, hh: number, mm: number): Slot {
 }
 
 export const SLOTS: Slot[] = [
-  slot(2026, 12, 6, 18, 0),
-  slot(2026, 12, 6, 19, 30),
-  slot(2026, 12, 18, 19, 0),
-  slot(2026, 12, 18, 20, 30),
+  slot(2026, 12, 20, 18, 0),
+  slot(2026, 12, 20, 19, 30),
   slot(2027, 1, 8, 19, 0),
   slot(2027, 1, 8, 20, 30),
   slot(2027, 1, 10, 18, 0),
@@ -76,15 +74,14 @@ export interface SlotConEstado extends Slot {
 
 export async function slotsConEstado(ahora = new Date()): Promise<SlotConEstado[]> {
   const estados = await leerEstados();
-  return SLOTS.map((s) => {
+  // Las fechas que ya empezaron salen solas del listado: no hay que editar el código.
+  return SLOTS.filter((s) => new Date(s.inicio).getTime() > ahora.getTime()).map((s) => {
     const crudo = estados[s.ref] ?? "libre";
-    let estado: SlotEstado =
+    const estado: SlotEstado =
       crudo === "reservada" ? "reservada"
       : crudo === "espera_pago" ? "espera_pago"
       : crudo === "solicitada" || crudo === "otro_disco" ? "solicitada"
       : "libre";
-    // Se puede reservar hasta última hora: solo se cierra cuando llega la fecha.
-    if (estado === "libre" && ahora.getTime() >= new Date(s.inicio).getTime()) estado = "cerrada";
     return { ...s, estado };
   });
 }
