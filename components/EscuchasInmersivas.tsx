@@ -17,27 +17,6 @@ type Dia = {
 
 const dias: Dia[] = [
   {
-    fecha: "Sábado 5 de Diciembre",
-    sesiones: [
-      {
-        src: "/escuchas-inmersivas-abbey-road-5-diciembre.webp",
-        alt: "Abbey Road · The Beatles · Escuchas Inmersivas en Estudio Serena, sábado 5 de diciembre",
-        titulo: "Abbey Road",
-        meta: "The Beatles · Dolby Atmos",
-        hora: "18:00",
-        link: "https://www.portaldisc.com/evento/abbeyroad5dic",
-      },
-      {
-        src: "/escuchas-inmersivas-the-dark-side-5-diciembre.png",
-        alt: "The Dark Side of the Moon · Pink Floyd · Escuchas Inmersivas en Estudio Serena, sábado 5 de diciembre",
-        titulo: "The Dark Side of the Moon",
-        meta: "Pink Floyd · Dolby Atmos",
-        hora: "19:30",
-        link: "https://www.portaldisc.com/evento/darksideofthemoon5dic",
-      },
-    ],
-  },
-  {
     fecha: "Sábado 19 de Diciembre",
     sesiones: [
       {
