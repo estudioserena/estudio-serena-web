@@ -17,23 +17,65 @@ type Dia = {
 
 const dias: Dia[] = [
   {
-    fecha: "Sábado 19 de Diciembre",
+    fecha: "Sábado 9 de Enero",
     sesiones: [
       {
-        src: "/escuchas-inmersivas-hit-me-hard-and-soft-19-diciembre.png",
-        alt: "Hit Me Hard and Soft · Billie Eilish · Escuchas Inmersivas en Estudio Serena, sábado 19 de diciembre",
-        titulo: "Hit Me Hard and Soft",
-        meta: "Billie Eilish · Dolby Atmos",
+        src: "/escuchas-inmersivas-star-wars-9-enero.png",
+        alt: "Star Wars: El Imperio Contraataca · John Williams · Escuchas Inmersivas en Estudio Serena, sábado 9 de enero",
+        titulo: "Star Wars: El Imperio Contraataca",
+        meta: "John Williams · Dolby Atmos",
         hora: "18:00",
-        link: "https://www.portaldisc.com/evento/hitmehardandsoft",
+        link: "https://www.portaldisc.com/evento/starwars",
       },
       {
-        src: "/escuchas-inmersivas-dawn-fm-19-diciembre.webp",
-        alt: "Dawn FM · The Weeknd · Escuchas Inmersivas en Estudio Serena, sábado 19 de diciembre",
-        titulo: "Dawn FM",
-        meta: "The Weeknd · Dolby Atmos",
+        src: "/escuchas-inmersivas-dune-parte-3-9-enero.png",
+        alt: "Dune: Parte 3 · Hans Zimmer · Escuchas Inmersivas en Estudio Serena, sábado 9 de enero",
+        titulo: "Dune: Parte 3",
+        meta: "Hans Zimmer · Dolby Atmos",
+        hora: "20:00",
+        link: "https://www.portaldisc.com/evento/duneparte3",
+      },
+    ],
+  },
+  {
+    fecha: "Jueves 21 de Enero",
+    sesiones: [
+      {
+        src: "/escuchas-inmersivas-machine-head-21-enero.png",
+        alt: "Machine Head · Deep Purple · Escuchas Inmersivas en Estudio Serena, jueves 21 de enero",
+        titulo: "Machine Head",
+        meta: "Deep Purple · Dolby Atmos",
+        hora: "19:00",
+        link: "https://www.portaldisc.com/evento/deeppurple",
+      },
+      {
+        src: "/escuchas-inmersivas-la-woman-21-enero.png",
+        alt: "L.A. Woman · The Doors · Escuchas Inmersivas en Estudio Serena, jueves 21 de enero",
+        titulo: "L.A. Woman",
+        meta: "The Doors · Dolby Atmos",
+        hora: "20:30",
+        link: "https://www.portaldisc.com/evento/lawoman",
+      },
+    ],
+  },
+  {
+    fecha: "Sábado 30 de Enero",
+    sesiones: [
+      {
+        src: "/escuchas-inmersivas-lets-dance-30-enero.png",
+        alt: "Let's Dance · David Bowie · Escuchas Inmersivas en Estudio Serena, sábado 30 de enero",
+        titulo: "Let's Dance",
+        meta: "David Bowie · Dolby Atmos",
+        hora: "18:00",
+        link: "https://www.portaldisc.com/evento/letsdance",
+      },
+      {
+        src: "/escuchas-inmersivas-purple-rain-30-enero.png",
+        alt: "Purple Rain · Prince · Escuchas Inmersivas en Estudio Serena, sábado 30 de enero",
+        titulo: "Purple Rain",
+        meta: "Prince · Dolby Atmos",
         hora: "19:30",
-        link: "https://www.portaldisc.com/evento/dawnfm19dic",
+        link: "https://www.portaldisc.com/evento/purplerain",
       },
     ],
   },
